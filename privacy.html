@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SubTrackr Privacy Policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1f2937; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0f172a; color: #f1f5f9; }
+    a { color: #22d3ee; }
+  }
+  h1 { font-size: 32px; margin-bottom: 8px; }
+  h2 { margin-top: 32px; }
+  h3 { margin-top: 24px; }
+  a { color: #0891b2; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .meta { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+  .note { padding: 16px; border-radius: 10px; border-left: 4px solid #22d3ee;
+          background: rgba(34,211,238,0.08); margin: 16px 0; }
+  hr { border: none; border-top: 1px solid #cbd5e1; margin: 32px 0; }
+  @media (prefers-color-scheme: dark) { hr { border-top-color: #334155; } }
+</style>
+</head>
+<body>
+
+<p><a href="index.html">&larr; Legal index</a></p>
+
+<h1>Privacy Policy</h1>
+<p class="meta">
+  <strong>App:</strong> SubTrackr<br>
+  <strong>Effective date:</strong> June 1, 2026<br>
+  <strong>Last updated:</strong> June 1, 2026<br>
+  <strong>Operator:</strong> RidgeRunnerGames<br>
+  <strong>Contact:</strong> <a href="mailto:cartertrey541@gmail.com">cartertrey541@gmail.com</a>
+</p>
+
+<p>This policy explains what data SubTrackr collects, where it goes, and what choices you have.</p>
+
+<h2>Quick summary</h2>
+<ul>
+  <li>Subscription data you enter (names, prices, billing dates, notes) lives on <strong>your device</strong>.</li>
+  <li>We <strong>do not</strong> run a backend server that stores your subscription list.</li>
+  <li>If you turn on <strong>Premium AI Insights</strong>, the names, prices, categories, and usage frequency of your subscriptions are sent to <strong>Anthropic's Claude API</strong> to generate cancellation recommendations. We do not send your name, email, or device identifiers.</li>
+  <li>Payments are processed by <strong>Google Play Billing</strong>. We never see your card number.</li>
+  <li>Push notifications use <strong>Expo's push service</strong>, which requires a device push token.</li>
+</ul>
+
+<h2>1. Data you provide</h2>
+<p>When you add a subscription, you enter:</p>
+<ul>
+  <li>Subscription name (e.g., "Netflix")</li>
+  <li>Price and currency</li>
+  <li>Billing cycle and next due date</li>
+  <li>Category and free-text notes</li>
+</ul>
+<p>This data is stored locally on your device using Android's encrypted storage. It is not transmitted to us.</p>
+
+<h2>2. Data we collect automatically</h2>
+<ul>
+  <li><strong>None on our servers.</strong> We do not operate analytics, crash reporting, or telemetry servers at this time.</li>
+  <li>Your device's operating system may log standard diagnostics (crashes, install events) that are visible to us through the Google Play Console in aggregate, anonymized form. We use this only to fix bugs.</li>
+</ul>
+
+<h2>3. Data sent to third parties</h2>
+
+<h3>3a. Anthropic (Claude API) — Premium users only</h3>
+<p>When you tap "Refresh" inside the Insights screen, we send the following to Anthropic's Claude API:</p>
+<ul>
+  <li>Subscription name, price, billing cycle, category</li>
+  <li>How recently you marked each subscription as "used"</li>
+  <li>Total monthly spend</li>
+</ul>
+<p>We do <strong>not</strong> send: your name, email address, device ID, payment information, location, or any free-text notes.</p>
+<p>Anthropic's processing of this data is governed by their privacy policy: <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>. Per Anthropic's commercial terms, API inputs and outputs are not used to train their models.</p>
+
+<h3>3b. Google Play Billing — Premium users only</h3>
+<p>When you subscribe to Premium, Google processes your payment. We receive only a receipt token confirming your subscription status. Google's privacy policy applies to the payment itself: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+
+<h3>3c. Expo Push Notifications</h3>
+<p>To deliver renewal reminders, your device registers a push token with Expo's notification service. The token is stored on your device and is required to deliver notifications. Expo's privacy policy: <a href="https://expo.dev/privacy">expo.dev/privacy</a>.</p>
+
+<h3>3d. Google Play Services</h3>
+<p>The app is distributed via Google Play, which collects standard install and crash data. See <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+
+<h2>4. Data we do NOT collect</h2>
+<ul>
+  <li>We do not collect your name, email, phone number, or contacts.</li>
+  <li>We do not access your location.</li>
+  <li>We do not access your photos, camera, microphone, or files outside the app.</li>
+  <li>We do not link bank or credit card accounts.</li>
+  <li>We do not show ads or share data with advertisers.</li>
+</ul>
+
+<h2>5. Children's privacy</h2>
+<p>SubTrackr is not directed at children under 13. We do not knowingly collect data from children. If you believe a child has used the app, contact us and we will help you delete any associated data.</p>
+
+<h2>6. Data retention</h2>
+<ul>
+  <li>Local data is retained on your device until you delete a subscription, clear app data, or uninstall the app.</li>
+  <li>Data sent to Anthropic is processed per their retention terms (typically 30 days for trust &amp; safety, then deleted).</li>
+  <li>Subscription receipts held by Google are retained per Google's policies.</li>
+</ul>
+
+<h2>7. Your rights</h2>
+<ul>
+  <li><strong>Delete your data:</strong> uninstall the app, or use Android Settings &rarr; Apps &rarr; SubTrackr &rarr; Storage &rarr; Clear Data.</li>
+  <li><strong>Cancel Premium:</strong> Google Play Store &rarr; Account &rarr; Subscriptions &rarr; SubTrackr &rarr; Cancel. Cancellation takes effect at the end of your billing period; refunds are governed by Google's refund policy.</li>
+  <li><strong>Request data export or deletion (GDPR/CCPA):</strong> email <a href="mailto:cartertrey541@gmail.com">cartertrey541@gmail.com</a>. Because we store nothing on our servers, an export request will mostly direct you to your local app data.</li>
+</ul>
+
+<h2>8. International users</h2>
+<p>If you are in the European Economic Area, United Kingdom, or California, you have specific rights under GDPR, UK GDPR, and the CCPA. Because we do not store your data on our servers, most data subject requests are fulfilled by deleting your local app data or contacting Anthropic / Google directly for data they process.</p>
+
+<h2>9. Security</h2>
+<p>Local data is stored using Android's standard app-private storage, isolated from other apps. Communication with Anthropic, Google, and Expo uses TLS encryption.</p>
+<p>We cannot guarantee absolute security. Do not store sensitive secrets (passwords, account numbers) in the Notes field.</p>
+
+<h2>10. Changes to this policy</h2>
+<p>We will update the "Last updated" date at the top of this policy when we make changes. Material changes will be communicated through an in-app notice on next launch.</p>
+
+<h2>11. Contact</h2>
+<p>Questions or requests: <strong><a href="mailto:cartertrey541@gmail.com">cartertrey541@gmail.com</a></strong></p>
+
+<hr>
+<p class="meta">RidgeRunnerGames &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="index.html">Legal index</a></p>
+
+</body>
+</html>
