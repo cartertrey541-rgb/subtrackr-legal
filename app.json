@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "SubTrackr",
+    "slug": "subtrackr",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ridgerunner.subtrackr"
+    },
+    "android": {
+      "package": "com.ridgerunner.subtrackr",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0f172a"
+      },
+      "permissions": [
+        "NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#22d3ee"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d7196b65-cd8c-45e7-9373-e975d14bfa7f"
+      }
+    }
+  }
+}

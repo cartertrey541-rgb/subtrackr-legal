@@ -1,0 +1,30 @@
+// Common subscriptions for one-tap add. Prices are US default tier
+// at time of writing; users can adjust before saving.
+
+export const PRESETS = [
+  { name: 'Netflix',           price: 15.49, cycle: 'monthly', category: 'Streaming' },
+  { name: 'Disney+',           price: 7.99,  cycle: 'monthly', category: 'Streaming' },
+  { name: 'Hulu',              price: 7.99,  cycle: 'monthly', category: 'Streaming' },
+  { name: 'HBO Max',           price: 9.99,  cycle: 'monthly', category: 'Streaming' },
+  { name: 'Prime Video',       price: 8.99,  cycle: 'monthly', category: 'Streaming' },
+  { name: 'Apple TV+',         price: 9.99,  cycle: 'monthly', category: 'Streaming' },
+  { name: 'YouTube Premium',   price: 13.99, cycle: 'monthly', category: 'Streaming' },
+  { name: 'Spotify',           price: 11.99, cycle: 'monthly', category: 'Music' },
+  { name: 'Apple Music',       price: 10.99, cycle: 'monthly', category: 'Music' },
+  { name: 'Amazon Prime',      price: 14.99, cycle: 'monthly', category: 'Streaming' },
+  { name: 'iCloud+',           price: 2.99,  cycle: 'monthly', category: 'Cloud' },
+  { name: 'Google One',        price: 1.99,  cycle: 'monthly', category: 'Cloud' },
+  { name: 'Dropbox',           price: 11.99, cycle: 'monthly', category: 'Cloud' },
+  { name: 'Microsoft 365',     price: 9.99,  cycle: 'monthly', category: 'Software' },
+  { name: 'Adobe Creative Cloud', price: 59.99, cycle: 'monthly', category: 'Software' },
+  { name: 'ChatGPT Plus',      price: 20,    cycle: 'monthly', category: 'Software' },
+  { name: 'Claude Pro',        price: 20,    cycle: 'monthly', category: 'Software' },
+  { name: 'Xbox Game Pass',    price: 16.99, cycle: 'monthly', category: 'Gaming' },
+  { name: 'PlayStation Plus',  price: 9.99,  cycle: 'monthly', category: 'Gaming' },
+  { name: 'Nintendo Online',   price: 3.99,  cycle: 'monthly', category: 'Gaming' },
+  { name: 'NYT',               price: 17,    cycle: 'monthly', category: 'News' },
+  { name: 'WSJ',               price: 38.99, cycle: 'monthly', category: 'News' },
+  { name: 'Peloton App',       price: 12.99, cycle: 'monthly', category: 'Fitness' },
+  { name: 'Strava',            price: 11.99, cycle: 'monthly', category: 'Fitness' },
+  { name: 'Duolingo Super',    price: 13.99, cycle: 'monthly', category: 'Education' },
+];

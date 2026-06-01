@@ -1,0 +1,9 @@
+name = "subtrackr-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Run `npx wrangler secret put ANTHROPIC_API_KEY` after deploy to set the key.
+# Run `npx wrangler deploy` to publish.
+
+[vars]
+ALLOWED_ORIGIN = "*"
