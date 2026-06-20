@@ -31,11 +31,8 @@ export default function AddEdit({ route, navigation }) {
         [
           { text: 'Not now', style: 'cancel' },
           {
-            text: 'Upgrade',
-            onPress: async () => {
-              await updateSettings({ premium: true });
-              await save();
-            },
+            text: 'See plans',
+            onPress: () => navigation.getParent()?.getParent()?.navigate('Paywall'),
           },
         ]
       );

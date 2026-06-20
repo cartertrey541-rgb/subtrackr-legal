@@ -1,8 +1,7 @@
-// Rule-based recommender that flags subscriptions worth canceling.
-// Designed as a drop-in: future versions can call an LLM with the same
-// inputs and return the same { subId, reason, severity, savings } shape.
+// Rule-based recommender that flags subscriptions worth canceling or bills worth reviewing.
+// Designed as a drop-in fallback when the AI service is unavailable.
 
-import { monthlyEquivalent } from './subscription';
+import { isEssentialBillCategory, monthlyEquivalent } from './subscription';
 
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
@@ -13,6 +12,7 @@ export function recommend({ subs, usage }) {
   for (const sub of subs) {
     if (!sub.active) continue;
     const monthly = monthlyEquivalent(sub);
+    const isEssentialBill = isEssentialBillCategory(sub.category);
     const useCount = usage[sub.id] || 0;
     const lastUsedIso = usage[`${sub.id}.lastUsed`];
     const daysSinceUse = lastUsedIso
@@ -22,7 +22,16 @@ export function recommend({ subs, usage }) {
     const reasons = [];
     let severity = 0;
 
-    if (daysSinceUse === null) {
+    if (isEssentialBill) {
+      if (monthly > 75) {
+        reasons.push('compare plans or providers before the next bill');
+        severity += 2;
+      }
+      if (monthly > 150) {
+        reasons.push(`costs ${monthly.toFixed(2)}/mo`);
+        severity += 1;
+      }
+    } else if (daysSinceUse === null) {
       reasons.push("you've never logged using this");
       severity += 2;
     } else if (daysSinceUse > 60) {
@@ -33,24 +42,29 @@ export function recommend({ subs, usage }) {
       severity += 1;
     }
 
-    if (monthly > 20) {
-      reasons.push(`costs ${monthly.toFixed(2)}/mo — above your average`);
+    if (!isEssentialBill && monthly > 20) {
+      reasons.push(`costs ${monthly.toFixed(2)}/mo - above your average`);
       severity += 1;
     }
 
-    if (useCount > 0 && useCount < 2 && monthly > 8) {
+    if (!isEssentialBill && useCount > 0 && useCount < 2 && monthly > 8) {
       reasons.push('low usage frequency for the price');
       severity += 1;
     }
 
     if (severity >= 2) {
+      const monthlySavings = isEssentialBill
+        ? Math.min(monthly * 0.15, 30)
+        : monthly;
+
       recs.push({
         subId: sub.id,
         name: sub.name,
-        reason: reasons.join(' · '),
+        reason: reasons.join(' - '),
+        action: isEssentialBill ? 'review' : undefined,
         severity, // 2 = consider, 3+ = strong
-        monthlySavings: monthly,
-        yearlySavings: monthly * 12,
+        monthlySavings,
+        yearlySavings: monthlySavings * 12,
       });
     }
   }

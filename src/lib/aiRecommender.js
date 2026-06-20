@@ -3,7 +3,7 @@
 // or throws on failure — caller should fall back to rule-based recommender.
 
 import { API_URL } from './config';
-import { monthlyEquivalent } from './subscription';
+import { isEssentialBillCategory, monthlyEquivalent } from './subscription';
 
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
@@ -21,6 +21,7 @@ function buildPayload(subs, usage) {
           name: s.name,
           monthlyPrice: Number(monthlyEquivalent(s).toFixed(2)),
           category: s.category,
+          itemType: isEssentialBillCategory(s.category) ? 'essential_bill' : 'optional_subscription',
           daysSinceUsed,
           useCount: usage[s.id] || 0,
         };

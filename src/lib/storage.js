@@ -6,6 +6,14 @@ const KEYS = {
   USAGE: 'subtrackr.usage.v1',
 };
 
+const DEFAULT_SETTINGS = {
+  premium: false,
+  reminderLeadDays: 3,
+  reminderSchedule: 'three_days',
+  currency: 'USD',
+  appLockEnabled: false,
+};
+
 export async function loadSubscriptions() {
   try {
     const raw = await AsyncStorage.getItem(KEYS.SUBS);
@@ -22,7 +30,7 @@ export async function saveSubscriptions(list) {
 
 export async function loadSettings() {
   const raw = await AsyncStorage.getItem(KEYS.SETTINGS);
-  return raw ? JSON.parse(raw) : { premium: false, reminderLeadDays: 3, currency: 'USD' };
+  return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : DEFAULT_SETTINGS;
 }
 
 export async function saveSettings(s) {

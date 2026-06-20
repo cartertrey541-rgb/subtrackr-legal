@@ -1,6 +1,7 @@
 import 'react-native-gesture-handler';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
+import { initSentry } from './src/lib/sentry';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -14,6 +15,8 @@ import AddEdit from './src/screens/AddEdit';
 import Insights from './src/screens/Insights';
 import Settings from './src/screens/Settings';
 import Onboarding from './src/screens/Onboarding';
+import Paywall from './src/screens/Paywall';
+import AppLock from './src/screens/AppLock';
 import { colors } from './src/components/ui';
 
 const Tab = createBottomTabNavigator();
@@ -45,14 +48,25 @@ const navTheme = {
   },
 };
 
+const RootStack = createNativeStackNavigator();
+
 function Root() {
   const { ready, settings } = useStore();
   if (!ready) return null;
   if (!settings.onboardedAt) return <Onboarding />;
   return (
-    <NavigationContainer theme={navTheme}>
-      <Tabs />
-    </NavigationContainer>
+    <AppLock enabled={!!settings.appLockEnabled}>
+      <NavigationContainer theme={navTheme}>
+        <RootStack.Navigator screenOptions={{ headerShown: false }}>
+          <RootStack.Screen name="Main" component={Tabs} />
+          <RootStack.Screen
+            name="Paywall"
+            component={Paywall}
+            options={{ presentation: 'modal', headerShown: true, title: 'Premium' }}
+          />
+        </RootStack.Navigator>
+      </NavigationContainer>
+    </AppLock>
   );
 }
 
@@ -94,6 +108,7 @@ function Tabs() {
 }
 
 export default function App() {
+  useEffect(() => { initSentry(); }, []);
   return (
     <SafeAreaProvider>
       <StoreProvider>

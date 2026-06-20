@@ -19,7 +19,7 @@ const SLIDES = [
   {
     icon: 'sparkles-outline',
     title: 'AI spots subs worth cancelling',
-    body: 'Premium scans usage and price to flag what you can probably drop. Free trial included.',
+    body: 'Premium scans usage and price to flag what you can probably drop.',
   },
 ];
 

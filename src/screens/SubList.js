@@ -26,7 +26,7 @@ export default function SubList({ navigation }) {
         </Text>
         <Btn
           label="Upgrade to Premium"
-          onPress={() => updateSettings({ premium: true })}
+          onPress={() => navigation.getParent()?.getParent()?.navigate('Paywall')}
           style={{ marginTop: 10 }}
         />
       </Card>

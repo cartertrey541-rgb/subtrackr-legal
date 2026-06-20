@@ -17,7 +17,7 @@ We grant you a personal, non-exclusive, non-transferable, revocable license to i
 
 ## 2. Your account and data
 
-The App stores your subscription data locally on your device. You are responsible for backing up your data. We are not liable for data loss caused by uninstalling the App, clearing app data, switching devices, or device failure.
+The App stores your recurring bill and subscription data locally on your device. You are responsible for backing up your data. We are not liable for data loss caused by uninstalling the App, clearing app data, switching devices, or device failure.
 
 ## 3. Premium subscription
 
@@ -47,11 +47,11 @@ If a free trial is offered, you will be charged at the end of the trial unless y
 
 ## 4. AI-generated content
 
-Premium includes AI-powered cancellation recommendations generated using Anthropic's Claude API. These recommendations are:
+Premium includes AI-powered savings recommendations generated using Anthropic's Claude API. These recommendations are:
 
 - **Not financial advice.** They are heuristic suggestions based on patterns in the data you've entered.
-- **Not guaranteed accurate.** AI can make mistakes. Always verify before cancelling a subscription, and consider value beyond raw usage (e.g., a service you use rarely but rely on in emergencies).
-- **Your decision.** We are not responsible for any consequence of cancelling, keeping, or modifying any subscription based on AI recommendations.
+- **Not guaranteed accurate.** AI can make mistakes. Always verify before cancelling a subscription, switching providers, or renegotiating a bill.
+- **Your decision.** We are not responsible for any consequence of cancelling, keeping, switching, or modifying any recurring item based on AI recommendations.
 
 By using Premium AI features you consent to sending the data described in our Privacy Policy to Anthropic for processing.
 

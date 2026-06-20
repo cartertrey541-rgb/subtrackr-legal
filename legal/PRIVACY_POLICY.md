@@ -10,17 +10,17 @@ This policy explains what data SubTrackr collects, where it goes, and what choic
 
 ## Quick summary
 
-- Subscription data you enter (names, prices, billing dates, notes) lives on **your device**.
-- We **do not** run a backend server that stores your subscription list.
-- If you turn on **Premium AI Insights**, the names, prices, categories, and usage frequency of your subscriptions are sent to **Anthropic's Claude API** to generate cancellation recommendations. We do not send your name, email, or device identifiers.
+- Recurring bill and subscription data you enter (names, prices, billing dates, notes) lives on **your device**.
+- We **do not** run a backend server that stores your recurring item list.
+- If you turn on **Premium AI Insights**, the names, prices, categories, and usage frequency of your recurring bills and subscriptions are sent to **Anthropic's Claude API** to generate savings recommendations. We do not send your name, email, or device identifiers.
 - Payments are processed by **Google Play Billing**. We never see your card number.
 - Push notifications use **Expo's push service**, which requires a device push token.
 
 ## 1. Data you provide
 
-When you add a subscription, you enter:
+When you add a recurring bill or subscription, you enter:
 
-- Subscription name (e.g., "Netflix")
+- Bill or subscription name (e.g., "Netflix" or "Internet")
 - Price and currency
 - Billing cycle and next due date
 - Category and free-text notes
@@ -38,8 +38,8 @@ This data is stored locally on your device using Android's encrypted storage (As
 
 When you tap "Generate recommendations" inside the Insights screen, we send the following to Anthropic's Claude API:
 
-- Subscription name, price, billing cycle, category
-- How recently you marked each subscription as "used"
+- Bill or subscription name, price, billing cycle, category
+- How recently you marked each optional subscription as "used"
 - Total monthly spend
 
 We do **not** send: your name, email address, device ID, payment information, location, or any free-text notes.

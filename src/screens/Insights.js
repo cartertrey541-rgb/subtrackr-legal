@@ -7,8 +7,8 @@ import { totalMonthly, formatMoney, groupByCategory } from '../lib/subscription'
 import { FREE_LIMIT } from '../lib/limits';
 import { Card, Btn, Pill, colors } from '../components/ui';
 
-export default function Insights() {
-  const { subs, usage, settings, updateSettings } = useStore();
+export default function Insights({ navigation }) {
+  const { subs, usage, settings } = useStore();
   const monthly = totalMonthly(subs);
   const byCat = groupByCategory(subs);
 
@@ -31,7 +31,7 @@ export default function Insights() {
       setAiResult({
         recommendations: local.map(r => ({
           name: r.name,
-          action: r.severity >= 3 ? 'cancel' : 'review',
+          action: r.action || (r.severity >= 3 ? 'cancel' : 'review'),
           reason: r.reason,
           monthlySavings: r.monthlySavings,
           confidence: r.severity >= 3 ? 'high' : 'medium',
@@ -55,20 +55,20 @@ export default function Insights() {
         <Card>
           <Text style={styles.h2}>AI Insights (Premium)</Text>
           <Text style={styles.dim}>
-            Get smart recommendations on which subscriptions to cancel based on your
+            Get smart recommendations on which subscriptions to cancel or bills to review based on your
             usage, price, and patterns — powered by Claude.
           </Text>
         </Card>
         <Card>
           <Text style={styles.name}>Premium unlocks</Text>
-          <Text style={styles.dim}>• AI-powered cancellation recommendations</Text>
+          <Text style={styles.dim}>• AI-powered savings recommendations</Text>
           <Text style={styles.dim}>• Unlimited subscriptions (free plan: {FREE_LIMIT})</Text>
           <Text style={styles.dim}>• Advanced analytics & category breakdowns</Text>
           <Text style={styles.dim}>• CSV import & exports (coming soon)</Text>
           <Text style={styles.dim}>• Multi-device sync (planned)</Text>
           <Btn
-            label="Try premium (demo)"
-            onPress={() => updateSettings({ premium: true })}
+            label="See Premium plans"
+            onPress={() => navigation.getParent()?.navigate('Paywall')}
             style={{ marginTop: 14 }}
           />
         </Card>
@@ -140,7 +140,7 @@ export default function Insights() {
           <Text style={styles.dim}>{r.reason}</Text>
           <View style={[styles.row, { marginTop: 6 }]}>
             <Text style={styles.dim}>
-              Save ~{formatMoney(Number(r.monthlySavings) || 0, settings.currency)}/mo
+              {r.action === 'cancel' ? 'Save' : 'Potential'} ~{formatMoney(Number(r.monthlySavings) || 0, settings.currency)}/mo
             </Text>
             <Text style={styles.dim}>confidence: {r.confidence || 'medium'}</Text>
           </View>

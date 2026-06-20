@@ -3,8 +3,17 @@
 export const CYCLES = ['weekly', 'monthly', 'quarterly', 'yearly'];
 export const CATEGORIES = [
   'Streaming', 'Music', 'Software', 'News', 'Fitness',
-  'Cloud', 'Gaming', 'Utility', 'Education', 'Other',
+  'Cloud', 'Gaming', 'Utility', 'Education',
+  'Insurance', 'Rent', 'Loan', 'Phone', 'Internet', 'Other',
 ];
+
+export const ESSENTIAL_BILL_CATEGORIES = [
+  'Insurance', 'Rent', 'Loan', 'Phone', 'Internet', 'Utility',
+];
+
+export function isEssentialBillCategory(category) {
+  return ESSENTIAL_BILL_CATEGORIES.includes(category);
+}
 
 export function makeSubscription({ name, price, cycle, category, nextDue, notes }) {
   return {

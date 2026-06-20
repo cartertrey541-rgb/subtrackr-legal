@@ -1,6 +1,6 @@
 // Shown the first time a Premium user opens Insights, and surfaced again
 // from Settings. Records consent in settings.aiConsentedAt so we only
-// ship subscription data to Anthropic after the user has explicitly opted in.
+// ship bill and subscription data to Anthropic after the user has explicitly opted in.
 
 import React from 'react';
 import { View, Text, ScrollView, Linking, StyleSheet } from 'react-native';
@@ -25,12 +25,12 @@ export default function AIConsent({ navigation }) {
       <Card>
         <Text style={styles.h2}>AI Recommendations</Text>
         <Text style={styles.p}>
-          To generate cancellation recommendations, SubTrackr sends the following to
+          To generate savings recommendations, SubTrackr sends the following to
           Anthropic's Claude API:
         </Text>
-        <Text style={styles.bullet}>• Subscription name, price, billing cycle, category</Text>
-        <Text style={styles.bullet}>• How recently you marked each subscription "used"</Text>
-        <Text style={styles.bullet}>• Your total monthly spend</Text>
+        <Text style={styles.bullet}>{'\u2022'} Bill or subscription name, price, billing cycle, category</Text>
+        <Text style={styles.bullet}>{'\u2022'} How recently you marked each optional subscription "used"</Text>
+        <Text style={styles.bullet}>{'\u2022'} Your total monthly spend</Text>
         <Text style={[styles.p, { marginTop: 12 }]}>
           We do <Text style={{ fontWeight: '700' }}>not</Text> send your name, email, device
           ID, payment information, or anything in the Notes field.
@@ -44,24 +44,24 @@ export default function AIConsent({ navigation }) {
         <Text style={styles.h2}>Important</Text>
         <Text style={styles.p}>
           AI recommendations are heuristic suggestions, <Text style={{ fontWeight: '700' }}>
-          not financial advice</Text>. Always verify before cancelling a subscription.
+          not financial advice</Text>. Always verify before cancelling, switching, or renegotiating.
         </Text>
       </Card>
 
       <Text
         style={styles.link}
-        onPress={() => Linking.openURL('https://[YOUR-DOMAIN]/privacy')}
+        onPress={() => Linking.openURL('https://cartertrey541-rgb.github.io/subtrackr-legal/privacy.html')}
       >
-        Read the full Privacy Policy →
+        Read the full Privacy Policy {'\u2192'}
       </Text>
       <Text
         style={styles.link}
-        onPress={() => Linking.openURL('https://[YOUR-DOMAIN]/terms')}
+        onPress={() => Linking.openURL('https://cartertrey541-rgb.github.io/subtrackr-legal/terms.html')}
       >
-        Read the Terms of Service →
+        Read the Terms of Service {'\u2192'}
       </Text>
 
-      <Btn label="I agree — enable AI recommendations" onPress={accept} style={{ marginTop: 18 }} />
+      <Btn label="I agree - enable AI recommendations" onPress={accept} style={{ marginTop: 18 }} />
       <Btn label="No thanks" variant="ghost" onPress={decline} style={{ marginTop: 10 }} />
 
       {settings.aiConsentedAt && (
